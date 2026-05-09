@@ -1,0 +1,1 @@
+var e=window.fetch;window.fetch=async function(...t){let n=await e.apply(this,t);return(typeof t[0]==`string`?t[0]:t[0].url).includes(`cdnmedia/transcripts`)&&n.clone().text().then(e=>{document.dispatchEvent(new CustomEvent(`__ext_teams_transcript`,{detail:e}))}),n};

@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Export Helper",
+  "version": "1.0.0",
+  "description": "Eksporter danych z Bitrix i Microsoft Teams",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": [
+    "https://bluenet.bluerank.pl/*",
+    "https://teams.cloud.microsoft/*",
+    "https://outlook.office.com/*",
+    "https://*.sharepoint.com/*"
+  ],
+  "action": {
+    "default_title": "Export Helper",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://bluenet.bluerank.pl/*",
+        "https://teams.cloud.microsoft/*",
+        "https://outlook.office.com/*",
+        "https://*.sharepoint.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "type": "module"
+    },
+    {
+      "matches": [
+        "https://teams.cloud.microsoft/*",
+        "https://outlook.office.com/*"
+      ],
+      "js": ["main-world.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}

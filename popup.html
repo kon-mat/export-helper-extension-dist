@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Export Helper</title>
+  <style>
+    #detection-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin: var(--space-sm) 0;
+    }
+    #badge-soon {
+      font-size: var(--font-size-small);
+      color: var(--color-text-secondary);
+      background: var(--color-surface);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    #export-btn {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--color-accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: var(--font-size-body);
+      cursor: pointer;
+    }
+    #export-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    #status-msg {
+      font-size: var(--font-size-small);
+      color: var(--color-destructive);
+      margin-top: var(--space-sm);
+    }
+    #format-picker {
+      display: flex;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+    .fmt-pill {
+      flex: 1;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--color-surface);
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      font-size: var(--font-size-body);
+      cursor: pointer;
+      min-height: 32px;
+    }
+    .fmt-pill:hover:not(:disabled) {
+      background: var(--color-border);
+    }
+    .fmt-pill.selected,
+    .fmt-pill.selected:hover {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #FFFFFF;
+      cursor: default;
+    }
+    .fmt-pill:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      color: var(--color-text-secondary);
+    }
+  </style>
+  <script type="module" crossorigin src="/popup.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Export Helper</h1>
+
+    <div id="detection-row">
+      <span id="source-label"></span>
+      <span id="badge-soon" hidden>wkrótce</span>
+    </div>
+
+    <p id="unsupported-msg" hidden>Ta strona nie jest obsługiwana</p>
+
+    <div id="export-section" hidden>
+      <div id="format-picker">
+        <button type="button" class="fmt-pill" data-format="csv">CSV</button>
+        <button type="button" class="fmt-pill" data-format="json">JSON</button>
+        <button type="button" class="fmt-pill" data-format="markdown">Markdown</button>
+      </div>
+      <div id="date-from-row" hidden>
+        <label for="date-from" style="font-size:var(--font-size-small);color:var(--color-text-secondary);display:block;margin-bottom:4px">Eksportuj od daty:</label>
+        <input type="date" id="date-from" style="width:100%;box-sizing:border-box;padding:4px 6px;border:1px solid var(--color-border);border-radius:4px;font-size:var(--font-size-body);margin-bottom:var(--space-sm)">
+      </div>
+      <button id="export-btn" type="button" disabled>Eksportuj</button>
+    </div>
+
+    <p id="status-msg" hidden></p>
+  </div>
+</body>
+</html>
